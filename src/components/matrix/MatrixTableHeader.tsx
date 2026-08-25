@@ -1,6 +1,7 @@
 import React from 'react';
 import { BigFiveTrait } from '../../types';
 import { Search } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface MatrixTableHeaderProps {
   traits: BigFiveTrait[];
@@ -19,19 +20,21 @@ export const MatrixTableHeader: React.FC<MatrixTableHeaderProps> = ({
   onSearchChange,
   totalFiltered,
 }) => {
+  const { t } = useLanguage();
+
   return (
     <div className="p-5 sm:p-6 border-b border-[#1E293B] flex flex-wrap items-center justify-between gap-4 bg-[#0B0F17]/90">
       <div>
         <div className="flex items-center gap-2">
           <h4 className="text-lg sm:text-xl font-serif italic text-[#F8FAFC] font-normal tracking-tight">
-            Matriz Comparativa dos 10 Aspectos BFAS
+            {t.matrixTitle}
           </h4>
           <span className="px-2 py-0.5 text-[10px] font-mono font-bold bg-[#1E293B] text-[#94A3B8] rounded-sm border border-[#334155]">
-            {totalFiltered} itens
+            {totalFiltered} {t.matrixItemsCount}
           </span>
         </div>
         <p className="text-xs text-[#94A3B8] mt-0.5">
-          Diferenciação precisa entre sexos com escores normalizados e desvios em relação à mediana global (50).
+          {t.matrixSubtitle}
         </p>
       </div>
 
@@ -43,7 +46,7 @@ export const MatrixTableHeader: React.FC<MatrixTableHeaderProps> = ({
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Filtrar aspecto..."
+            placeholder={t.searchPlaceholder}
             className="bg-[#111827] border border-[#1E293B] focus:border-[#E11D48] text-[#F8FAFC] text-xs rounded-sm pl-8 pr-3 py-1.5 outline-none transition-colors w-40 sm:w-48 placeholder:text-[#64748B]"
           />
         </div>
@@ -58,19 +61,19 @@ export const MatrixTableHeader: React.FC<MatrixTableHeaderProps> = ({
                 : 'bg-[#1E293B] text-[#94A3B8] border border-[#334155] hover:text-[#F8FAFC]'
             }`}
           >
-            Todos (10)
+            {t.filterAll}
           </button>
-          {traits.map((t) => (
+          {traits.map((traitItem) => (
             <button
-              key={t.id}
-              onClick={() => onFilterChange(t.id)}
+              key={traitItem.id}
+              onClick={() => onFilterChange(traitItem.id)}
               className={`px-3 py-1 rounded-sm text-xs font-medium uppercase tracking-wider whitespace-nowrap transition-colors ${
-                filterTrait === t.id
+                filterTrait === traitItem.id
                   ? 'bg-[#E11D48] text-white font-semibold shadow-sm'
                   : 'bg-[#1E293B] text-[#94A3B8] border border-[#334155] hover:text-[#F8FAFC]'
               }`}
             >
-              {t.shortName}
+              {traitItem.shortName}
             </button>
           ))}
         </div>

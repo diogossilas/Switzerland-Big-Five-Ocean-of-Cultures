@@ -4,6 +4,7 @@ import { ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { AspectDetailCard } from './AspectDetailCard';
 import { formatDelta } from '../../modules/psychometrics/calculator';
+import { useLanguage } from '../../context/LanguageContext';
 
 export interface TraitAspectCardProps {
   trait: BigFiveTrait;
@@ -17,6 +18,7 @@ export const TraitAspectCard: React.FC<TraitAspectCardProps> = ({
   onSelect,
 }) => {
   const [expanded, setExpanded] = useState(false);
+  const { t } = useLanguage();
   const delta = trait.female - trait.male;
 
   return (
@@ -51,7 +53,7 @@ export const TraitAspectCard: React.FC<TraitAspectCardProps> = ({
                   : 'bg-[#1E293B]/60 text-[#F8FAFC] border border-[#334155]'
               }`}
             >
-              Média CH: {trait.average}
+              Ø CH: {trait.average}
             </span>
           </div>
         </div>
@@ -63,7 +65,7 @@ export const TraitAspectCard: React.FC<TraitAspectCardProps> = ({
             <div className="flex items-center justify-between text-xs mb-1">
               <span className="font-medium text-[#FB7185] flex items-center gap-1.5 uppercase text-[10px] tracking-wider">
                 <span className="w-2 h-2 rounded-full bg-[#F43F5E]"></span>
-                Feminino
+                {t.legendFemale}
               </span>
               <span className="font-mono font-bold text-[#FB7185]">{trait.female} / 100</span>
             </div>
@@ -77,7 +79,7 @@ export const TraitAspectCard: React.FC<TraitAspectCardProps> = ({
               <div
                 className="absolute top-0 bottom-0 w-0.5 bg-[#64748B] z-10"
                 style={{ left: '50%' }}
-                title="Mediana Global: 50"
+                title={t.legendBenchmark}
               />
             </div>
           </div>
@@ -87,7 +89,7 @@ export const TraitAspectCard: React.FC<TraitAspectCardProps> = ({
             <div className="flex items-center justify-between text-xs mb-1">
               <span className="font-medium text-[#7DD3FC] flex items-center gap-1.5 uppercase text-[10px] tracking-wider">
                 <span className="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
-                Masculino
+                {t.legendMale}
               </span>
               <span className="font-mono font-bold text-[#7DD3FC]">{trait.male} / 100</span>
             </div>
@@ -101,7 +103,7 @@ export const TraitAspectCard: React.FC<TraitAspectCardProps> = ({
               <div
                 className="absolute top-0 bottom-0 w-0.5 bg-[#64748B] z-10"
                 style={{ left: '50%' }}
-                title="Mediana Global: 50"
+                title={t.legendBenchmark}
               />
             </div>
           </div>
@@ -109,10 +111,10 @@ export const TraitAspectCard: React.FC<TraitAspectCardProps> = ({
           {/* Micro Legend */}
           <div className="flex items-center justify-between text-[10px] text-[#64748B] pt-1 uppercase tracking-wider">
             <span className="flex items-center gap-1">
-              <span className="w-2 h-0.5 bg-[#64748B]"></span> Linha de 50 = Mediana Mundial
+              <span className="w-2 h-0.5 bg-[#64748B]"></span> {t.legendBenchmark}
             </span>
             <span className="font-medium">
-              Δ (F - M):{' '}
+              {t.legendDelta}:{' '}
               <strong className={delta > 0 ? 'text-[#FB7185]' : delta < 0 ? 'text-[#7DD3FC]' : 'text-[#94A3B8]'}>
                 {formatDelta(delta)} pts
               </strong>
@@ -123,7 +125,7 @@ export const TraitAspectCard: React.FC<TraitAspectCardProps> = ({
         {/* Cultural Context Insight */}
         <div className="mt-3 text-xs text-[#94A3B8] leading-relaxed bg-[#0B0F17]/70 border border-[#1E293B] rounded-sm p-3">
           <strong className="text-[#F8FAFC] font-serif italic text-sm font-normal block mb-0.5">
-            Fundamento Cultural Suíço:
+            {t.foundationsTitle}:
           </strong>
           {trait.culturalContext}
         </div>
@@ -137,10 +139,10 @@ export const TraitAspectCard: React.FC<TraitAspectCardProps> = ({
         >
           <span className="flex items-center gap-2">
             <Sparkles className="w-3.5 h-3.5 text-[#E11D48]" />
-            Aspectos BFAS: {trait.aspects[0].name} vs {trait.aspects[1].name}
+            {t.btn10Aspects}: {trait.aspects[0].name} vs {trait.aspects[1].name}
           </span>
           <span className="flex items-center gap-1 text-[#64748B] font-normal normal-case">
-            {expanded ? 'Ocultar' : 'Detalhes'}
+            {expanded ? t.btnCollapseAspects : t.btnExpandAspects}
             {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </span>
         </button>

@@ -1,12 +1,14 @@
 import React from 'react';
 import { AspectScore } from '../../types';
 import { formatDelta } from '../../modules/psychometrics/calculator';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface AspectDetailCardProps {
   aspect: AspectScore;
 }
 
 export const AspectDetailCard: React.FC<AspectDetailCardProps> = ({ aspect }) => {
+  const { t } = useLanguage();
   const aspectDelta = aspect.female - aspect.male;
 
   return (
@@ -33,11 +35,11 @@ export const AspectDetailCard: React.FC<AspectDetailCardProps> = ({ aspect }) =>
       <div className="pt-2 border-t border-[#1E293B]">
         <div className="grid grid-cols-2 gap-2 text-center mb-2">
           <div className="bg-[#1F1318] rounded-sm py-1 px-2 border border-[#F43F5E]/30">
-            <span className="text-[9px] text-[#FB7185] uppercase tracking-wider block">Feminino</span>
+            <span className="text-[9px] text-[#FB7185] uppercase tracking-wider block">{t.legendFemale}</span>
             <span className="text-sm font-bold font-mono text-white">{aspect.female}</span>
           </div>
           <div className="bg-[#0D1E2D] rounded-sm py-1 px-2 border border-[#38BDF8]/30">
-            <span className="text-[9px] text-[#7DD3FC] uppercase tracking-wider block">Masculino</span>
+            <span className="text-[9px] text-[#7DD3FC] uppercase tracking-wider block">{t.legendMale}</span>
             <span className="text-sm font-bold font-mono text-white">{aspect.male}</span>
           </div>
         </div>

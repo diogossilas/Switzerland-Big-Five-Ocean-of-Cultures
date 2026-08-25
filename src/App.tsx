@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ChartViewMode } from './types';
-import { PsychometricsRepository } from './services/psychometricsRepository';
 import { useTraitSelection } from './hooks/useTraitSelection';
 import { Header } from './components/header/Header';
 import { OverviewBanner } from './components/overview/OverviewBanner';
@@ -9,19 +8,19 @@ import { TraitInspector } from './components/traits/TraitInspector';
 import { AspectComparativeTable } from './components/matrix/AspectComparativeTable';
 import { FoundationsSection } from './components/foundations/FoundationsSection';
 import { ArchitectureExplainerModal } from './components/architecture/ArchitectureExplainerModal';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 
-export default function App() {
+function SwissPsycheDashboard() {
   const [viewMode, setViewMode] = useState<ChartViewMode>('bigFive');
   const [showBenchmark, setShowBenchmark] = useState<boolean>(true);
   const [showArchModal, setShowArchModal] = useState<boolean>(false);
 
-  const traits = PsychometricsRepository.getAllTraits();
-  const foundations = PsychometricsRepository.getAllFoundations();
+  const { traits, foundations, t } = useLanguage();
   const { selectedTraitId, selectTrait } = useTraitSelection();
 
   return (
     <div className="min-h-screen bg-[#0B0F17] text-[#F8FAFC] flex flex-col selection:bg-[#E11D48] selection:text-white">
-      {/* Global Header Module */}
+      {/* Global Header Module with Language Selector */}
       <Header
         viewMode={viewMode}
         onToggleViewMode={setViewMode}
@@ -81,13 +80,13 @@ export default function App() {
                 <div className="w-1.5 h-0.5 bg-white absolute"></div>
               </div>
             </div>
-            <span className="font-medium text-[#94A3B8]">Observatório Psicométrico da Suíça</span>
+            <span className="font-medium text-[#94A3B8]">{t.brandTitle}</span>
             <span className="text-[#334155]">|</span>
-            <span className="text-[#64748B]">Modelo Big Five & BFAS de DeYoung et al.</span>
+            <span className="text-[#64748B]">{t.footerSub}</span>
           </div>
 
           <div className="text-[#64748B] text-center sm:text-right font-mono text-[11px]">
-            0–100 (50 = Mediana Global) • Design Modular (Brief → Sketch → Studio → Modularização)
+            {t.footerMeta}
           </div>
         </div>
       </footer>
@@ -95,4 +94,10 @@ export default function App() {
   );
 }
 
-
+export default function App() {
+  return (
+    <LanguageProvider defaultLanguage="de-CH">
+      <SwissPsycheDashboard />
+    </LanguageProvider>
+  );
+}

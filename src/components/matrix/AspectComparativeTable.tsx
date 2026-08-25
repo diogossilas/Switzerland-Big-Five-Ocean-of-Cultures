@@ -1,20 +1,20 @@
 import React from 'react';
 import { BigFiveTrait } from '../../types';
-import { useAspectMatrix, SortKey } from '../../hooks/useAspectMatrix';
+import { useAspectMatrix } from '../../hooks/useAspectMatrix';
 import { MatrixTableHeader } from './MatrixTableHeader';
 import { ArrowUpDown, TrendingDown, TrendingUp } from 'lucide-react';
 import { formatDelta } from '../../modules/psychometrics/calculator';
+import { useLanguage } from '../../context/LanguageContext';
 
 export interface AspectComparativeTableProps {
   traits: BigFiveTrait[];
 }
 
 export const AspectComparativeTable: React.FC<AspectComparativeTableProps> = ({ traits }) => {
+  const { t } = useLanguage();
   const {
     filterTrait,
     setFilterTrait,
-    sortKey,
-    sortOrder,
     toggleSort,
     searchQuery,
     setSearchQuery,
@@ -40,7 +40,7 @@ export const AspectComparativeTable: React.FC<AspectComparativeTableProps> = ({ 
             <tr className="bg-[#0B0F17] border-b border-[#1E293B] text-[10px] font-bold text-[#94A3B8] uppercase tracking-widest">
               <th className="py-3 px-4 cursor-pointer hover:text-white" onClick={() => toggleSort('name')}>
                 <div className="flex items-center gap-1">
-                  <span>Aspecto & Traço</span>
+                  <span>{t.tableColAspect}</span>
                   <ArrowUpDown className="w-3 h-3 text-[#64748B]" />
                 </div>
               </th>
@@ -50,7 +50,7 @@ export const AspectComparativeTable: React.FC<AspectComparativeTableProps> = ({ 
               >
                 <div className="flex items-center justify-center gap-1 text-[#FB7185]">
                   <span className="w-2 h-2 rounded-full bg-[#F43F5E]"></span>
-                  <span>Feminino (0-100)</span>
+                  <span>{t.tableColFemale}</span>
                   <ArrowUpDown className="w-3 h-3 text-[#FB7185]/70" />
                 </div>
               </th>
@@ -60,7 +60,7 @@ export const AspectComparativeTable: React.FC<AspectComparativeTableProps> = ({ 
               >
                 <div className="flex items-center justify-center gap-1 text-[#7DD3FC]">
                   <span className="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
-                  <span>Masculino (0-100)</span>
+                  <span>{t.tableColMale}</span>
                   <ArrowUpDown className="w-3 h-3 text-[#38BDF8]/70" />
                 </div>
               </th>
@@ -69,18 +69,18 @@ export const AspectComparativeTable: React.FC<AspectComparativeTableProps> = ({ 
                 onClick={() => toggleSort('delta')}
               >
                 <div className="flex items-center justify-center gap-1">
-                  <span>Diferença (Δ F - M)</span>
+                  <span>{t.tableColDelta}</span>
                   <ArrowUpDown className="w-3 h-3 text-[#64748B]" />
                 </div>
               </th>
-              <th className="py-3 px-4">Interpretação e Contexto</th>
+              <th className="py-3 px-4">{t.tableColContext}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#1E293B] text-xs">
             {filteredAspects.length === 0 ? (
               <tr>
                 <td colSpan={5} className="py-8 text-center text-[#64748B]">
-                  Nenhum aspecto encontrado com o filtro selecionado.
+                  {t.tableNoResults}
                 </td>
               </tr>
             ) : (
@@ -120,7 +120,7 @@ export const AspectComparativeTable: React.FC<AspectComparativeTableProps> = ({ 
                             <TrendingDown className="w-3 h-3" /> {formatDelta(asp.delta)} (M)
                           </span>
                         ) : (
-                          <span className="text-[#94A3B8] bg-[#1E293B] border border-[#334155] px-2 py-0.5 rounded-sm">0 (Igual)</span>
+                          <span className="text-[#94A3B8] bg-[#1E293B] border border-[#334155] px-2 py-0.5 rounded-sm">{t.tableEqualBadge}</span>
                         )}
                       </div>
                     </td>

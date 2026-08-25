@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { RadarDataPoint } from '../../types';
 import { formatDelta } from '../../modules/psychometrics/calculator';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface RadarTooltipProps {
   hoveredPoint: RadarDataPoint | null;
@@ -16,6 +17,8 @@ export const RadarTooltip: React.FC<RadarTooltipProps> = ({
   showMale,
   isDualSeries,
 }) => {
+  const { t } = useLanguage();
+
   return (
     <AnimatePresence>
       {hoveredPoint && (
@@ -39,7 +42,7 @@ export const RadarTooltip: React.FC<RadarTooltipProps> = ({
           <div className="grid grid-cols-2 gap-2 mb-2">
             {showFemale && (
               <div className="bg-[#1F1318] border border-[#F43F5E]/30 rounded-sm p-2 flex flex-col">
-                <span className="text-[10px] text-[#FB7185] uppercase tracking-wider font-semibold">Feminino</span>
+                <span className="text-[10px] text-[#FB7185] uppercase tracking-wider font-semibold">{t.legendFemale}</span>
                 <div className="flex items-baseline gap-1 mt-0.5">
                   <span className="text-base font-bold text-white font-mono">{hoveredPoint.female}</span>
                   <span className="text-[10px] text-[#94A3B8]">/ 100</span>
@@ -49,7 +52,7 @@ export const RadarTooltip: React.FC<RadarTooltipProps> = ({
 
             {showMale && (
               <div className="bg-[#0D1E2D] border border-[#38BDF8]/30 rounded-sm p-2 flex flex-col">
-                <span className="text-[10px] text-[#7DD3FC] uppercase tracking-wider font-semibold">Masculino</span>
+                <span className="text-[10px] text-[#7DD3FC] uppercase tracking-wider font-semibold">{t.legendMale}</span>
                 <div className="flex items-baseline gap-1 mt-0.5">
                   <span className="text-base font-bold text-white font-mono">{hoveredPoint.male}</span>
                   <span className="text-[10px] text-[#94A3B8]">/ 100</span>
@@ -60,7 +63,7 @@ export const RadarTooltip: React.FC<RadarTooltipProps> = ({
 
           {isDualSeries && (
             <div className="flex items-center justify-between text-[11px] bg-[#111827] rounded-sm px-2.5 py-1 mb-1.5 border border-[#1E293B]">
-              <span className="text-[#94A3B8]">Diferença (Δ F - M):</span>
+              <span className="text-[#94A3B8]">{t.legendDelta} (Δ):</span>
               <span
                 className={`font-mono font-bold ${
                   hoveredPoint.female - hoveredPoint.male > 0

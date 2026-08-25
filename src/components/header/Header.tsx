@@ -1,6 +1,8 @@
 import React from 'react';
 import { ChartViewMode } from '../../types';
 import { Sparkles, Globe, BarChart3, Activity, Layers } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
+import { LanguageSelector } from '../language/LanguageSelector';
 
 interface HeaderProps {
   viewMode: ChartViewMode;
@@ -17,10 +19,12 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleBenchmark,
   onOpenArchitectureModal,
 }) => {
+  const { t } = useLanguage();
+
   return (
     <header className="bg-[#0B0F17]/95 border-b border-[#1E293B] sticky top-0 z-40 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
           {/* Brand & Title */}
           <div className="flex items-center gap-3.5">
             {/* Swiss Cross Minimalist Badge */}
@@ -34,32 +38,23 @@ export const Header: React.FC<HeaderProps> = ({
             <div>
               <div className="flex items-center gap-2.5">
                 <h1 className="text-xl sm:text-2xl font-serif italic font-light text-[#F8FAFC] tracking-tight">
-                  A Psique Helvética
+                  {t.brandTitle}
                 </h1>
                 <span className="px-2 py-0.5 text-[9px] font-bold bg-[#E11D48]/15 text-[#FB7185] rounded-sm border border-[#E11D48]/40 uppercase tracking-[0.2em] flex items-center gap-1">
                   <Activity className="w-2.5 h-2.5" />
-                  SHP • BFAS
+                  {t.brandBadge}
                 </span>
               </div>
               <p className="text-[11px] text-[#94A3B8] tracking-wide mt-0.5">
-                Psicometria Transcultural e Aspectos Big Five da Suíça
+                {t.brandSubtitle}
               </p>
             </div>
           </div>
 
-          {/* Interactive Mode Switches */}
+          {/* Interactive Controls Bar */}
           <div className="flex flex-wrap items-center gap-2.5">
-            {/* Architecture Explainer trigger */}
-            {onOpenArchitectureModal && (
-              <button
-                onClick={onOpenArchitectureModal}
-                className="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[#334155] bg-[#111827] text-[#94A3B8] hover:text-white hover:border-[#E11D48]/60 transition-all flex items-center gap-1.5 uppercase tracking-wider text-[10px]"
-                title="Ver arquitetura modular e separação de responsabilidades"
-              >
-                <Layers className="w-3.5 h-3.5 text-[#FB7185]" />
-                <span className="hidden sm:inline">Arquitetura Modular</span>
-              </button>
-            )}
+            {/* Language Selector: "Suíço", "pt-Br", "Inglês" */}
+            <LanguageSelector />
 
             {/* Granularity Switch: 5 Traços vs 10 Aspectos */}
             <div className="bg-[#111827] p-1 rounded-md flex items-center border border-[#1E293B] shadow-inner">
@@ -73,7 +68,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               >
                 <BarChart3 className="w-3.5 h-3.5" />
-                <span>5 Fatores</span>
+                <span>{t.btn5Factors}</span>
               </button>
 
               <button
@@ -86,7 +81,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>10 Aspectos</span>
+                <span>{t.btn10Aspects}</span>
               </button>
             </div>
 
@@ -99,11 +94,23 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'bg-[#1E293B] text-[#F8FAFC] border-[#334155] shadow-sm'
                   : 'bg-[#111827] text-[#64748B] border-[#1E293B] hover:text-[#94A3B8]'
               }`}
-              title="Exibir ou ocultar linha de referência da mediana mundial (50)"
+              title={t.btnGlobalBenchmarkTooltip}
             >
               <Globe className="w-3.5 h-3.5 text-[#94A3B8]" />
-              <span className="text-[11px]">Mediana Global (50)</span>
+              <span className="text-[11px]">{t.btnGlobalBenchmark}</span>
             </button>
+
+            {/* Architecture Explainer trigger */}
+            {onOpenArchitectureModal && (
+              <button
+                onClick={onOpenArchitectureModal}
+                className="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[#334155] bg-[#111827] text-[#94A3B8] hover:text-white hover:border-[#E11D48]/60 transition-all flex items-center gap-1.5 uppercase tracking-wider text-[10px]"
+                title={t.btnArchitecture}
+              >
+                <Layers className="w-3.5 h-3.5 text-[#FB7185]" />
+                <span className="hidden lg:inline">{t.btnArchitecture}</span>
+              </button>
+            )}
           </div>
         </div>
       </div>

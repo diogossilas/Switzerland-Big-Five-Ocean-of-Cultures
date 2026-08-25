@@ -3,6 +3,7 @@ import { BigFiveTrait } from '../../types';
 import { TraitAspectCard } from './TraitAspectCard';
 import { TraitSummaryCard } from './TraitSummaryCard';
 import { Compass } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface TraitInspectorProps {
   traits: BigFiveTrait[];
@@ -15,20 +16,22 @@ export const TraitInspector: React.FC<TraitInspectorProps> = ({
   selectedTraitId,
   onSelectTrait,
 }) => {
+  const { t } = useLanguage();
+
   return (
     <section id="traits-breakdown" className="space-y-4">
       <div className="border-b border-[#1E293B] pb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 text-[#FB7185] text-[10px] font-bold uppercase tracking-[0.2em]">
             <Compass className="w-3.5 h-3.5" />
-            <span>Análise Psicométrica Traço a Traço</span>
+            <span>{t.inspectorBadge}</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-serif italic text-[#F8FAFC] font-normal tracking-tight mt-0.5">
-            Detalhamento dos Fatores e Aspectos BFAS
+            {t.inspectorTitle}
           </h3>
         </div>
         <p className="text-xs text-[#94A3B8] max-w-md">
-          Clique em qualquer card para expandir a justificativa dos aspectos comportamentais e culturais.
+          {t.inspectorSubtitle}
         </p>
       </div>
 

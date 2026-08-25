@@ -1,29 +1,33 @@
+import { MULTILINGUAL_TRAITS, MULTILINGUAL_FOUNDATIONS, MULTILINGUAL_REFERENCES } from '../data/translations/traitsData';
 import { BIG_FIVE_TRAITS, CULTURAL_FOUNDATIONS, METHODOLOGICAL_REFERENCES } from '../data/swissData';
-import { BigFiveTrait, CulturalFoundation, MethodologicalReference, AspectMatrixRow } from '../types';
+import { BigFiveTrait, CulturalFoundation, MethodologicalReference, AspectMatrixRow, LanguageCode } from '../types';
 
 /**
- * Repository module providing structured access to Swiss psychometric data and metadata.
+ * Repository module providing structured access to Swiss psychometric data and metadata,
+ * with full internationalization (i18n) support for de-CH (Swiss), pt-BR, and en.
  */
 export const PsychometricsRepository = {
-  getAllTraits(): BigFiveTrait[] {
-    return BIG_FIVE_TRAITS;
+  getAllTraits(lang: LanguageCode = 'de-CH'): BigFiveTrait[] {
+    return MULTILINGUAL_TRAITS[lang] || MULTILINGUAL_TRAITS['de-CH'] || BIG_FIVE_TRAITS;
   },
 
-  getTraitById(id: string): BigFiveTrait | undefined {
-    return BIG_FIVE_TRAITS.find((t) => t.id === id);
+  getTraitById(id: string, lang: LanguageCode = 'de-CH'): BigFiveTrait | undefined {
+    const traits = this.getAllTraits(lang);
+    return traits.find((t) => t.id === id);
   },
 
-  getAllFoundations(): CulturalFoundation[] {
-    return CULTURAL_FOUNDATIONS;
+  getAllFoundations(lang: LanguageCode = 'de-CH'): CulturalFoundation[] {
+    return MULTILINGUAL_FOUNDATIONS[lang] || MULTILINGUAL_FOUNDATIONS['de-CH'] || CULTURAL_FOUNDATIONS;
   },
 
-  getMethodologicalReferences(): MethodologicalReference[] {
-    return METHODOLOGICAL_REFERENCES;
+  getMethodologicalReferences(lang: LanguageCode = 'de-CH'): MethodologicalReference[] {
+    return MULTILINGUAL_REFERENCES[lang] || MULTILINGUAL_REFERENCES['de-CH'] || METHODOLOGICAL_REFERENCES;
   },
 
-  getAllAspectRows(): AspectMatrixRow[] {
+  getAllAspectRows(lang: LanguageCode = 'de-CH'): AspectMatrixRow[] {
+    const traits = this.getAllTraits(lang);
     const rows: AspectMatrixRow[] = [];
-    BIG_FIVE_TRAITS.forEach((t) => {
+    traits.forEach((t) => {
       t.aspects.forEach((asp) => {
         rows.push({
           traitId: t.id,
