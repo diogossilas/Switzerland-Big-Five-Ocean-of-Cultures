@@ -1,0 +1,6 @@
+{
+  "name": "Perfil Big Five - Suíça",
+  "description": "Análise psicométrica transcultural dos 5 grandes fatores de personalidade e aspectos BFAS da Suíça com gráficos spider/radar masculino, feminino e comparativo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
